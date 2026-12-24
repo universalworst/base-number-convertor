@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<title>Base Number Converter</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<!-- Below: link to local stylesheet for quick testing css/html changes. Comment out above (flask compatible) to
+test with full jinja utility; comment out below (local extension compatible) to quick-test css/html changes.-->
+<!-- <link rel="stylesheet" href="style.css"> -->
+
+<body>
+    <header>
+        Base Number Converter
+    </header>
+    <!-- ABOUT -->
+    <section>
+        <div>
+            <h2>Base Converter</h2>
+            <p>The standard system of numbers for most people in the modern day is called 'base-10', or the 'decimal'
+                system.
+                We have unique symbols for the digits 0 - 9, and the numbers build up from there with a second digit.
+                Binary code is famously used in computing - this is a system of numbers using only 2 unique symbols, 0
+                and 1.
+                But any integer base numerical systems are theoretically usable.</p>
+            <p><strong>Use the tools below to convert a number from one base numerical system to another.</strong></p>
+            <p>Since we only have unique numerals representing 0 to 9, letters of the alphabet are used for theoretical
+                systems including
+                higher numbers. For example, in a base-12 system, the digits 0-9 are used for those numbers, but 10 is
+                represented with the
+                character A and 11 with the character B. Each additional number above 9 is represented by the next
+                letter in the alphabet.
+                For the purposes of this program, the highest system in use is base-36, with the numeral 35 represented
+                with the letter Z.
+            </p>
+            <!-- CONVERSION FORM -->
+            <form method="post">
+                <div class="div-form">
+                    <!-- INPUT (number and starting base system)-->
+                    <h2>INPUT</h2>
+                    {% if number is not none %}
+                    <input type="text" id="number" name="number" value="{{ number }}">
+                    {% else %}
+                    <input type="text" id="number" name="number" placeholder="Enter a number...">
+                    {% endif %}
+                    {% if base_start is not none %}
+                    <select class="form-select" name="base_start" value="{{base_start}}">
+                        {% else %}
+                        <select class="form-select" name="base_start">
+                            {% endif %}
+                            <!-- Drop-down selection for values 2-36 -->
+                            <option value="" disabled selected>Select a starting base...</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                            <option value="13">13</option>
+                            <option value="14">14</option>
+                            <option value="15">15</option>
+                            <option value="16">16</option>
+                            <option value="17">17</option>
+                            <option value="18">18</option>
+                            <option value="19">19</option>
+                            <option value="20">20</option>
+                            <option value="21">21</option>
+                            <option value="22">22</option>
+                            <option value="23">23</option>
+                            <option value="24">24</option>
+                            <option value="25">25</option>
+                            <option value="26">26</option>
+                            <option value="27">27</option>
+                            <option value="28">28</option>
+                            <option value="29">29</option>
+                            <option value="30">30</option>
+                            <option value="31">31</option>
+                            <option value="32">32</option>
+                            <option value="33">33</option>
+                            <option value="34">34</option>
+                            <option value="35">35</option>
+                            <option value="36">36</option>
+                        </select>
+                </div>
+                <h2></h2>
+                <div class="div-form">
+                    <h2>OUTPUT</h2>
+                    {% if base_end is not none %}
+                    <select class="form-select" id="output-select" name="base_end" value="{{ base_end }}">
+                        {% else %}
+                        <select class="form-select" name="base_end">
+                            {% endif %}
+                            <option value="" disabled selected>Select an ending base...</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                            <option value="13">13</option>
+                            <option value="14">14</option>
+                            <option value="15">15</option>
+                            <option value="16">16</option>
+                            <option value="17">17</option>
+                            <option value="18">18</option>
+                            <option value="19">19</option>
+                            <option value="20">20</option>
+                            <option value="21">21</option>
+                            <option value="22">22</option>
+                            <option value="23">23</option>
+                            <option value="24">24</option>
+                            <option value="25">25</option>
+                            <option value="26">26</option>
+                            <option value="27">27</option>
+                            <option value="28">28</option>
+                            <option value="29">29</option>
+                            <option value="30">30</option>
+                            <option value="31">31</option>
+                            <option value="32">32</option>
+                            <option value="33">33</option>
+                            <option value="34">34</option>
+                            <option value="35">35</option>
+                            <option value="36">36</option>
+                        </select>
+                        {% if number is not none %}{% if base_start is not none %}<p class="input-info">Input:
+                            {{number}}
+                            (Base {{base_start}})
+                        </p>{% endif %}{% endif %}
+                        {% if base_end is not none %}<p class="base-end">Base {{base_end}}:</p>{% endif %}
+                        {% if result is not none %}
+                        <input type="text" id="output" name="result" placeholder="Result..." value="{{ result }}"
+                            readonly>
+                        {% else %}
+                        <input type="text" id="output" name="result" placeholder="Result..." readonly>
+                        {% endif %}
+                        <button type="submit" class="convertor-button">CONVERT</button>
+                </div>
+            </form>
+        </div>
+
+    </section>
+</body>
+
+</html>
